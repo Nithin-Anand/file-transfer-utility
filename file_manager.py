@@ -37,6 +37,7 @@ def copy_file_to_directory(file: Path, destination_directory: Path) -> None:
 
     shutil.copy2(file, destination_path)
 
+
 def copy_files_with_extension_to_directory(
     source_directory: str, destination_directory: str, extension: str
 ) -> None:
@@ -54,12 +55,18 @@ def copy_files_with_extension_to_directory(
 
     if not source_path.is_dir():
         raise ValueError(f"The path '{source_directory}' is not a valid directory.")
-    
-    if not destination_path.is_dir():
-        raise ValueError(f"The path '{destination_directory}' is not a valid directory.")
 
-    files_to_copy = list_all_files_in_directory_with_given_extension(source_directory, extension)
+    if not destination_path.is_dir():
+        raise ValueError(
+            f"The path '{destination_directory}' is not a valid directory."
+        )
+
+    files_to_copy = list_all_files_in_directory_with_given_extension(
+        source_directory, extension
+    )
 
     for file in files_to_copy:
         copy_file_to_directory(file, destination_path)
-    logger.info(f"Copied {len(files_to_copy)} files with extension '{extension}' from '{source_directory}' to '{destination_directory}'.")
+    logger.info(
+        f"Copied {len(files_to_copy)} files with extension '{extension}' from '{source_directory}' to '{destination_directory}'."
+    )
